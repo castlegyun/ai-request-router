@@ -41,7 +41,5 @@ if r := st.session_state.get("r"):
             ans = st.text_input("확인 답", placeholder="예: 응, 어제 만든 임시 파일만 지워")
             if st.form_submit_button("답하고 이어서 진행") and ans.strip():
                 st.session_state.pending = (r["text"], " / ".join(x for x in (r.get("answer"), ans.strip()) if x)); st.rerun()
-    two = "LLM" in r.get("path", "")
     with st.expander("왜 이렇게 처리했나", expanded=True):
-        st.markdown("- 확신도 뜻: " + ("첫 모델이 망설여 두 번째 모델이 골랐습니다. 첫 모델도 이 범주로 본 정도이며, 맞을 확률은 아닙니다." if two else "첫 모델이 이 범주를 얼마나 분명하게 골랐는지입니다."))
-        st.markdown(f"- 고른 방법: {r.get('path', CONFIG['router'])}\n- 고른 이유: {r['why']}\n- 읽은 근거: {', '.join(r['evidence']) or '없음'}\n- 처리한 모델: {r['model']}\n- 걸린 시간: {r['sec']}초")
+        st.markdown(f"- 확신도 뜻: 고른 모델과 확인 모델이 얼마나 같은 생각인지입니다. 정답일 확률은 아닙니다.\n- 고른 방법: {r.get('path', CONFIG['router'])}\n- 고른 이유: {r['why']}\n- 읽은 근거: {', '.join(r['evidence']) or '없음'}\n- 처리한 모델: {r['model']}\n- 걸린 시간: {r['sec']}초")

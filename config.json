@@ -1,5 +1,4 @@
 {
- "router": "두 단계",
- "ask_llm_below": 0.4,
+ "router": "LLM + 확인",
  "confidence": 0.12
 }

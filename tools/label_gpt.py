@@ -1,5 +1,5 @@
 """GPT-6.3 Astra가 정답 초안을 붙이고 개인정보를 가린다. 내용은 출력하지 않는다.
-사용: python tools/label_gpt.py tune|hold"""
+사용: python tools/label_gpt.py tune|hold|new"""
 import json, os, random, sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -37,10 +37,10 @@ def label(row):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     which = sys.argv[1]
-    rows = [json.loads(l) for l in open(ROOT / f"data/raw/{which}_pool.jsonl", encoding="utf-8")]
-    if which == "hold":
+    rows = [json.loads(l) for l in open(ROOT / f"data/raw/{'tune' if which == 'tune' else 'hold'}_pool.jsonl", encoding="utf-8")]
+    if which != "tune":
         rows = [r for r in rows if r["date"] < "2026-12-23"]     # 오늘 대화는 만드는 쪽이 이미 봤다
-        random.Random(1223).shuffle(rows); rows = rows[:140]
+        random.Random(1223).shuffle(rows); rows = rows[:140] if which == "hold" else rows[140:200]   # 2차(new)는 범주를 맞추지 않고 뽑힌 그대로 쓴다
     with ThreadPoolExecutor(12) as p: out = list(p.map(label, rows))
     keep = [dict(id=f"{which[0].upper()}{i:03d}", **o) for i, o in enumerate(out, 1) if not o["drop"]]
     with open(ROOT / f"data/raw/{which}_gpt.jsonl", "w", encoding="utf-8") as f:

@@ -52,7 +52,7 @@ class Answer(BaseModel):
     설명: str = Field(description="세 문장 이내")
     확인_필요: str = Field(description="사용자만 아는 상태라 답할 수 없는 것과 확인 방법. 없으면 빈 칸")
 def ask(s):
-    r, out = write("질문에 답만 한다. 웹에서 찾아 확인한 것으로 답하고, 시키지 않은 작업은 제안하지 않는다.\n\n" + ref("environment.md"), said(s), Answer, tools=[{"type": "web_search"}])
+    r, out = write("질문에 답만 한다. 웹에서 찾아 확인한 것으로 답하고, 시키지 않은 작업은 제안하지 않는다. 어떤 프로그램, 도구, 설정인지 말에 없으면 하나로 단정하지 말고, 답이 달라지는 조건을 결론에 함께 쓴다. 사용자의 설정이나 화면을 봐야 아는 것은 확인_필요에 쓴다.\n\n" + ref("environment.md"), said(s), Answer, tools=[{"type": "web_search"}])
     urls = {a.url.split("?utm_")[0]: a.title for o in r.output if o.type == "message" for c in o.content for a in (getattr(c, "annotations", None) or []) if a.type == "url_citation"}
     return dict(result=out, evidence=["environment.md"] + [f"[{t}]({u})" for u, t in urls.items()][:5], model=os.environ["WRITE_MODEL"] + " + 웹 검색")
 

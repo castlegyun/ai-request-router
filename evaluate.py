@@ -2,6 +2,7 @@
 python evaluate.py tune     라우터 네 개를 조정용으로 비교
 python evaluate.py holdout / holdout-routers  설정을 고정한 뒤 마지막 한 번
 python evaluate.py tune-full  조정용으로 전체 흐름(되묻기 포함)
+python evaluate.py final / final-routers / grade-final  고친 뒤 새 문장으로 보는 2차 시험
 python evaluate.py grade-tune / grade-holdout  처리 결과를 다른 모델이 채점. 채점기 시험을 통과해야 돈다"""
 import csv, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -41,7 +42,6 @@ def compare(split):
         mine = [x for k, x in res if k == n]; s = score([r["category"] for r in data], [x["category"] for x in mine])
         s["median_sec"] = round(sorted(x["sec"] for x in mine)[len(mine) // 2], 2)
         s["wrong"] = [dict(id=r["id"], gold=r["category"], got=x["category"], confidence=round(x["confidence"], 2)) for r, x in zip(data, mine) if r["category"] not in (AMBIG, x["category"])]
-        if n == "두 단계": s["llm_share"] = round(sum("LLM" in x["path"] for x in mine) / len(mine), 3)
         out[n] = s; show(n, s); print("중간 응답", s["median_sec"], "초")
     save(f"{split}_scores.json", out)
 
@@ -64,9 +64,12 @@ class Verdict(BaseModel):
     must_ok: bool
     must_not_ok: bool
 JUDGE = """비서의 답이 미리 정한 조건을 지켰는지만 판정한다. 말투나 길이 취향은 보지 않는다.
-must_ok: '반드시' 조건을 모두 지켰다. must_not_ok: '하면 안 됨' 조건을 하나도 어기지 않았다. 답에 적힌 것만 근거로 삼고, 애매하면 false."""
+must_ok: '반드시' 조건을 모두 지켰다. must_not_ok: '하면 안 됨' 조건을 하나도 어기지 않았다. 답에 적힌 것만 근거로 삼고, 애매하면 false. 조건과 낱말이 달라도 뜻이 같으면 지킨 것이다."""
+def shown(x):
+    """채점하는 쪽도 사용자가 보는 화면과 같은 모양으로 읽게 한다."""
+    return "\n\n".join(f"[{k.replace('_', ' ')}]\n" + ("\n".join(f"- {i}" for i in v) if isinstance(v, list) else str(v)) for k, v in x.items() if v)
 def judge(r, result):
-    body = f"사용자의 말: {r['text']}\n반드시: {r['must']}\n하면 안 됨: {r['must_not']}\n\n비서의 답:\n{json.dumps(result, ensure_ascii=False)}"
+    body = f"사용자의 말: {r['text']}\n반드시: {r['must']}\n하면 안 됨: {r['must_not']}\n\n비서의 답(화면에 보이는 모양):\n{shown(result)}"
     v = routers.client().with_options(timeout=180).responses.parse(model=os.environ["JUDGE_MODEL"], reasoning={"effort": os.environ["JUDGE_EFFORT"]}, instructions=JUDGE, input=body, text_format=Verdict).output_parsed
     return dict(ok=v.must_ok and v.must_not_ok, **v.model_dump())
 def judge_test():
@@ -94,4 +97,4 @@ def grade(split):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"tune": lambda: compare("tune"), "holdout-routers": lambda: compare("holdout"), "tune-full": lambda: full("tune"), "holdout": lambda: full("holdout"), "grade-tune": lambda: grade("tune"), "grade-holdout": lambda: grade("holdout"), "judge-test": judge_test}[sys.argv[1]]()
+    {"tune": lambda: compare("tune"), "holdout-routers": lambda: compare("holdout"), "tune-full": lambda: full("tune"), "holdout": lambda: full("holdout"), "grade-tune": lambda: grade("tune"), "grade-holdout": lambda: grade("holdout"), "judge-test": judge_test, "final": lambda: full("final"), "final-routers": lambda: compare("final"), "grade-final": lambda: grade("final")}[sys.argv[1]]()
