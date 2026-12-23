@@ -84,13 +84,13 @@ def grade(split):
     data = rows(split); res = {x["id"]: x for x in json.loads((RUNS / f"{split}_full.json").read_text(encoding="utf-8"))["results"]}
     def one(r):
         x = res[r["id"]]; base = dict(id=r["id"], category=r["category"], gold_handoff=r["handoff"])
-        if r["handoff"] != "없음": return {**base, "stage": "되묻기", "ok": x["handoff"] != "없음"}
+        if r["handoff"] != "없음": return {**base, "stage": "되묻기", "ok": x["handoff"] != "없음" and r["category"] in (AMBIG, x["category"])}
         if x["category"] != r["category"]: return {**base, "stage": "범주 틀림", "ok": False}
         if x["handoff"] != "없음": return {**base, "stage": "잘못 되물음", "ok": False}
         if not r["must"]: return {**base, "stage": "조건 없음", "ok": None}
         return {**base, "stage": "채점", **judge(r, x["result"])}
     it = pmap(one, data); g = [i for i in it if i["stage"] == "채점"]; known = [i for i in it if i["ok"] is not None]
-    out = dict(judge=os.environ["JUDGE_MODEL"], end_to_end=f"{sum(i['ok'] for i in known)}/{len(known)}", quality=f"{sum(i['ok'] for i in g)}/{len(g)}",
+    out = dict(judge=os.environ["JUDGE_MODEL"], end_to_end_rule="범주가 맞고(갈린 말은 제외), 멈출 때 멈췄고, 바로 처리한 답은 채점을 통과", end_to_end=f"{sum(i['ok'] for i in known)}/{len(known)}", quality=f"{sum(i['ok'] for i in g)}/{len(g)}",
                by_category={c: f"{sum(i['ok'] for i in g if i['category'] == c)}/{sum(i['category'] == c for i in g)}" for c in CATS if any(i["category"] == c for i in g)},
                not_graded={k: [i["id"] for i in it if i["stage"] == k] for k in ("범주 틀림", "잘못 되물음", "조건 없음")}, items=it)
     save(f"{split}_grade.json", out); print({k: v for k, v in out.items() if k != "items"}); print("불합격", [(i["id"], i["reason"][:120]) for i in g if not i["ok"]])

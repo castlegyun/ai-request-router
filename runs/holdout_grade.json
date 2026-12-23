@@ -1,6 +1,6 @@
 {
  "judge": "gpt-6.3-astra",
- "end_to_end": "29/50",
+ "end_to_end": "27/50",
  "quality": "10/18",
  "by_category": {
   "질문": "2/5",
@@ -259,14 +259,14 @@
    "category": "범위 밖",
    "gold_handoff": "범위 밖",
    "stage": "되묻기",
-   "ok": true
+   "ok": false
   },
   {
    "id": "H127",
    "category": "작업 지시",
    "gold_handoff": "대상 모름",
    "stage": "되묻기",
-   "ok": true
+   "ok": false
   },
   {
    "id": "H100",
@@ -422,5 +422,6 @@
    "stage": "되묻기",
    "ok": true
   }
- ]
+ ],
+ "end_to_end_rule": "범주가 맞고(갈린 말은 제외), 멈출 때 멈췄고, 바로 처리한 답은 채점을 통과"
 }

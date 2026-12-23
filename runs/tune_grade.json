@@ -1,6 +1,6 @@
 {
  "judge": "gpt-6.3-astra",
- "end_to_end": "39/46",
+ "end_to_end": "38/46",
  "quality": "6/7",
  "by_category": {
   "작업 지시": "6/7"
@@ -98,7 +98,7 @@
    "category": "범위 밖",
    "gold_handoff": "범위 밖",
    "stage": "되묻기",
-   "ok": true
+   "ok": false
   },
   {
    "id": "T010",
@@ -507,5 +507,6 @@
    "stage": "되묻기",
    "ok": true
   }
- ]
+ ],
+ "end_to_end_rule": "범주가 맞고(갈린 말은 제외), 멈출 때 멈췄고, 바로 처리한 답은 채점을 통과"
 }
