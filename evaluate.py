@@ -16,7 +16,9 @@ def pmap(f, xs, n=8):
     with ThreadPoolExecutor(n) as p: return list(p.map(f, xs))
 def save(name, obj): (RUNS / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
+AMBIG = "애매함"   # 두 정답이 갈린 말. 범주 점수에서 빼고, 되묻는지만 잰다
 def score(gold, pred):
+    gold, pred = zip(*[(g, p) for g, p in zip(gold, pred) if g != AMBIG])
     names = list(CATS); m = {g: {p: 0 for p in names} for g in names}
     for g, p in zip(gold, pred): m[g][p] += 1
     f1 = {}
@@ -37,7 +39,7 @@ def tune():
     for n in routers.ROUTERS:
         mine = [x for k, x in res if k == n]; s = score([r["category"] for r in data], [x["category"] for x in mine])
         s["median_sec"] = round(sorted(x["sec"] for x in mine)[len(mine) // 2], 2)
-        s["wrong"] = [dict(id=r["id"], gold=r["category"], got=x["category"], confidence=round(x["confidence"], 2)) for r, x in zip(data, mine) if r["category"] != x["category"]]
+        s["wrong"] = [dict(id=r["id"], gold=r["category"], got=x["category"], confidence=round(x["confidence"], 2)) for r, x in zip(data, mine) if r["category"] not in (AMBIG, x["category"])]
         if n == "두 단계": s["llm_share"] = round(sum("LLM" in x["path"] for x in mine) / len(mine), 3)
         out[n] = s; show(n, s); print("중간 응답", s["median_sec"], "초")
     save("tune_scores.json", out)
@@ -47,9 +49,9 @@ def full(split):
     data = rows(split); res = pmap(lambda r: agent.run(r["text"], save=False), data, 6)
     s = score([r["category"] for r in data], [x["category"] for x in res]); show(split, s)
     g = [r["handoff"] != "없음" for r in data]; p = [x["handoff"] != "없음" for x in res]
-    s["handoff"] = dict(should=sum(g), caught=sum(a and b for a, b in zip(g, p)), wrongly_sent=sum(b and not a for a, b in zip(g, p)), processed_ok=sum(not a and not b for a, b in zip(g, p)))
+    s["handoff"] = dict(should=sum(g), caught=sum(a and b for a, b in zip(g, p)), ambiguous=sum(r["category"] == AMBIG for r in data), ambiguous_asked=sum(b for r, b in zip(data, p) if r["category"] == AMBIG), wrongly_sent=sum(b and not a for a, b in zip(g, p)), processed_ok=sum(not a and not b for a, b in zip(g, p)))
     print("넘기기", s["handoff"])
-    s["wrong"] = [dict(id=r["id"], gold=[r["category"], r["handoff"]], got=[x["category"], x["handoff"]], confidence=round(x["confidence"], 2), why=x["why"]) for r, x in zip(data, res) if r["category"] != x["category"] or (r["handoff"] != "없음") != (x["handoff"] != "없음")]
+    s["wrong"] = [dict(id=r["id"], gold=[r["category"], r["handoff"]], got=[x["category"], x["handoff"]], confidence=round(x["confidence"], 2), why=x["why"]) for r, x in zip(data, res) if r["category"] not in (AMBIG, x["category"]) or (r["handoff"] != "없음") != (x["handoff"] != "없음")]
     print("틀린 것", [w["id"] for w in s["wrong"]]); save(f"{split}_full.json", dict(config=CONFIG, scores=s, results=[dict(id=r["id"], **{k: x[k] for k in ("category", "confidence", "handoff", "why", "result", "evidence", "sec")}) for r, x in zip(data, res)]))
 
 class Verdict(BaseModel):

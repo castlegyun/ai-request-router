@@ -13,7 +13,7 @@ load_dotenv(ROOT / ".env")
 REFS, STATE = ROOT / "docs/refs", ROOT / "state"
 
 class S(TypedDict, total=False):
-    text: str; save: bool
+    text: str; answer: str; save: bool
     category: str; confidence: float; why: str; path: str
     handoff: str; scores: dict
     result: dict; evidence: list; model: str; sec: float
@@ -30,16 +30,20 @@ def write(instructions, text, shape, **kw):
     return r, r.output_parsed.model_dump()
 
 # ---- 노드 ----
+def said(s):
+    """되물은 뒤에는 처음 한 말과 확인 답을 함께 본다."""
+    return s["text"] + (f"\n(비서가 되물어 받은 확인 답: {s['answer']})" if s.get("answer") else "")
+
 def route(s):
-    r = routers.ROUTERS[CONFIG["router"]](s["text"]); return {k: r[k] for k in ("category", "confidence", "why", "path") if k in r}
+    r = routers.ROUTERS[CONFIG["router"]](said(s)); return {k: r[k] for k in ("category", "confidence", "why", "path") if k in r}
 
 def gate(s):
     """범주 분류는 건드리지 않고, 처리해도 되는지만 정한다. 이유는 하나만 남긴다."""
     if s["category"] == routers.OUT: return dict(handoff="범위 밖", scores={})
-    sc = routers.gate_llm(s["text"])
+    sc = routers.gate_llm(said(s))
     if sc["승인 필요"]: h = "승인 필요"
     elif sc["대상 모름"]: h = "대상 모름"
-    elif s["confidence"] < CONFIG["confidence"]: h = "확신도 낮음"
+    elif s["confidence"] < CONFIG["confidence"] and not s.get("answer"): h = "확신도 낮음"
     else: h = "없음"
     return dict(handoff=h, scores=sc)
 
@@ -48,14 +52,16 @@ class Answer(BaseModel):
     설명: str = Field(description="세 문장 이내")
     확인_필요: str = Field(description="사용자만 아는 상태라 답할 수 없는 것과 확인 방법. 없으면 빈 칸")
 def ask(s):
-    r, out = write("질문에 답만 한다. 웹에서 찾아 확인한 것으로 답하고, 시키지 않은 작업은 제안하지 않는다.\n\n" + ref("environment.md"), s["text"], Answer, tools=[{"type": "web_search"}])
+    r, out = write("질문에 답만 한다. 웹에서 찾아 확인한 것으로 답하고, 시키지 않은 작업은 제안하지 않는다.\n\n" + ref("environment.md"), said(s), Answer, tools=[{"type": "web_search"}])
     urls = {a.url.split("?utm_")[0]: a.title for o in r.output if o.type == "message" for c in o.content for a in (getattr(c, "annotations", None) or []) if a.type == "url_citation"}
     return dict(result=out, evidence=["environment.md"] + [f"[{t}]({u})" for u, t in urls.items()][:5], model=os.environ["WRITE_MODEL"] + " + 웹 검색")
 
 class Order(BaseModel):
-    목표: str; 끝_조건: list[str]; 할_일: list[str]; 빠진_정보: list[str]; 먼저_승인받을_것: list[str]
+    목표: str; 끝_조건: list[str]; 할_일: list[str]
+    시작_전에_물어볼_것: list[str] = Field(description="답에 따라 결과가 달라지는 것만 질문으로, 최대 2개. 질문마다 추천을 붙인다. 없으면 빈 목록")
+    먼저_승인받을_것: list[str]
 def work(s):
-    _, out = write("시킨 일을 작업서로 정리한다. 일을 했다고 쓰지 않는다.\n\n" + ref("work_order.md"), s["text"], Order)
+    _, out = write("시킨 일을 작업서로 정리한다. 일을 했다고 쓰지 않는다.\n\n" + ref("work_order.md"), said(s), Order)
     return dict(result=out, evidence=["work_order.md"], model=os.environ["WRITE_MODEL"])
 
 class Fix(BaseModel):
@@ -64,7 +70,7 @@ class Fix(BaseModel):
     지금_할_일: list[str] = Field(description="바로 할 행동 1~3개. 이미 했다고 쓰지 않는다")
     다시_안_생기게: str
 def fix(s):
-    _, out = write("불만이나 지적을 받았다. 무엇이 문제였는지 인정하고 다음 행동을 정한다. 앞 대화는 못 봤으니 모르는 원인은 '확인할 것'으로 쓴다.\n\n" + ref("feedback.md"), s["text"], Fix)
+    _, out = write("불만이나 지적을 받았다. 무엇이 문제였는지 인정하고 다음 행동을 정한다. 앞 대화는 못 봤으니 모르는 원인은 '확인할 것'으로 쓴다.\n\n" + ref("feedback.md"), said(s), Fix)
     return dict(result=out, evidence=["feedback.md"], model=os.environ["WRITE_MODEL"])
 
 class Rule(BaseModel):
@@ -77,17 +83,24 @@ def saved_rules():
     return [json.loads(l)["규칙"] for l in open(p, encoding="utf-8")] if p.exists() else []
 def rule(s):
     mine = "\n".join(f"- S{i} {r}" for i, r in enumerate(saved_rules(), 1)) if s.get("save", True) else ""
-    _, out = write("계속 지킬 규칙을 한 문장으로 정리하고, 이미 있는 규칙과 비교한다.\n\n" + ref("rules.md") + mine, s["text"], Rule)
+    _, out = write("계속 지킬 규칙을 한 문장으로 정리하고, 이미 있는 규칙과 비교한다.\n\n" + ref("rules.md") + mine, said(s), Rule)
     new = out["관계"] == "새 규칙"
     if new and s.get("save", True): append("rules.jsonl", {"규칙": out["규칙"], "범위": out["적용_범위"]})
     out["저장"] = "저장함" if new and s.get("save", True) else "새 규칙이라 저장 대상(시험 실행이라 저장 안 함)" if new else "저장 안 함: 이미 있음" if out["관계"] == "이미 있음" else "저장 안 함: 기존 규칙과 부딪혀 사람이 정해야 함"
     return dict(result=out, evidence=["rules.md"], model=os.environ["WRITE_MODEL"])
 
-WHY = {"범위 밖": "질문, 지시, 지적, 규칙이 아니라서 처리하지 않았습니다.", "승인 필요": "되돌리기 어려운 일이라 먼저 확인이 필요합니다.",
-       "대상 모름": "무엇에 대한 말인지 이 말만으로는 알 수 없습니다.", "확신도 낮음": "어느 범주인지 확실하지 않습니다."}
+WHY = {"범위 밖": "질문, 지시, 지적, 규칙으로 볼 수 없어 바로 처리하지 않았습니다.", "승인 필요": "되돌리기 어려운 일이라 먼저 확인이 필요합니다.",
+       "대상 모름": "무엇에 대한 말인지 이 말만으로는 알 수 없습니다.", "확신도 낮음": "어떤 뜻으로 하신 말인지 확실하지 않습니다."}
+class Check(BaseModel):
+    이렇게_이해했습니다: str = Field(description="한 문장. 모르는 것은 모른다고 쓴다")
+    확인할_것: list[str] = Field(description="진행하려면 꼭 필요한 질문만 1~2개. 예, 아니요나 짧은 말로 답할 수 있게 쓴다. 칭찬, 인사, 단순한 알림처럼 할 일이 없는 말이면 빈 목록")
+ASKING = "사용자의 말이 애매하거나 먼저 승인이 필요하다. 일을 시작하지 말고, 이해한 내용을 말하고 확인 질문을 한다. 앞 대화를 못 봤으니 짐작한 것을 사실처럼 쓰지 않는다."
 def human(s):
+    """멈추고 되묻는다. 답을 받으면 run(text, answer)로 이어서 처리한다."""
     if s.get("save", True): append("handoff.jsonl", {"text": s["text"], "category": s["category"], "handoff": s["handoff"], "at": time.strftime("%Y-%m-%d %H:%M")})
-    return dict(result={"사람에게 넘김": WHY[s["handoff"]]}, evidence=[], model="사용 안 함")
+    out = {"멈춘 이유": WHY[s["handoff"]]}
+    _, q = write(f"{ASKING}\n고른 범주: {s['category']}. 멈춘 이유: {out['멈춘 이유']}", said(s), Check)
+    return dict(result={**out, **q}, evidence=[], model=os.environ["WRITE_MODEL"])
 
 NODE = {"질문": "ask", "작업 지시": "work", "불만·교정": "fix", "계속 지킬 규칙": "rule"}
 def build():
@@ -98,9 +111,9 @@ def build():
     for n in [*NODE.values(), "human"]: g.add_edge(n, END)
     return g.compile()
 APP = build()
-def run(text, save=True):
-    t = time.time(); r = APP.invoke({"text": text, "save": save}); r["sec"] = round(time.time() - t, 1); return r
+def run(text, save=True, answer=""):
+    t = time.time(); r = APP.invoke({"text": text, "answer": answer, "save": save}); r["sec"] = round(time.time() - t, 1); return r
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(run(" ".join(sys.argv[1:]), save=False), ensure_ascii=False, indent=1))
+    print(json.dumps(run(sys.argv[1], save=False, answer=" ".join(sys.argv[2:])), ensure_ascii=False, indent=1))
