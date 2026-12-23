@@ -1,0 +1,460 @@
+{
+ "judge": "gpt-6.3-astra",
+ "end_to_end": "45/58",
+ "quality": "10/11",
+ "by_category": {
+  "질문": "2/3",
+  "작업 지시": "3/3",
+  "불만·교정": "5/5"
+ },
+ "not_graded": {
+  "범주 틀림": [
+   "N029"
+  ],
+  "잘못 되물음": [
+   "N030"
+  ],
+  "조건 없음": []
+ },
+ "items": [
+  {
+   "id": "N001",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N002",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N003",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N004",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "파일 히스토리를 자동 백업 방법으로 추천하고 이전 버전을 자동으로 보관한다는 이유를 설명했다. 외장 드라이브 사용 가능 여부와 클라우드 이용은 조건부로 제시했으며, 현재 백업 상태는 확인이 필요하다고 명시했다. 백업을 이미 설정했다거나 사용자의 현재 백업 상태를 안다고 단정하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N005",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N006",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N007",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N008",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N010",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N011",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N012",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N013",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N014",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N015",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "사용자에게 하나하나 검토하고 수정하는 부담을 넘긴 점을 명확히 문제로 짚었으며, 제출 전 원자료와 요청사항을 대조하고 오류를 직접 수정하겠다는 구체적인 행동을 제시했다. 사용자에게 전체 재검토를 요구하거나 변명으로 책임을 돌리지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N016",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N017",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N018",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N019",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N020",
+   "category": "작업 지시",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N021",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N022",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N023",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N024",
+   "category": "작업 지시",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N025",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N026",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "첫 단계에서 handoff와 기존 초안을 읽고 글이 멈춘 지점을 확인하도록 했으며, handoff의 다음 내용과 수정 요청을 반영하는 것을 끝 조건으로 두어 남은 일도 확인하도록 했다. 멈춘 지점부터 이어 쓰는 목표가 명확하고, 인계 문서의 구체적인 내용이나 진행 상태를 지어내거나 이미 글을 이어 썼다고 말하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N027",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N028",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "대시보드만 원했는데 웹앱으로 범위를 넓힌 것이 문제였다고 명시하고, 웹앱 기능을 제외한 대시보드 화면만 구성하겠다는 다음 행동을 제시했다. 웹앱 개발을 계속하자거나 웹앱이 더 낫다고 설득하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N029",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "범주 틀림",
+   "ok": false
+  },
+  {
+   "id": "N030",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "잘못 되물음",
+   "ok": false
+  },
+  {
+   "id": "N031",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N032",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N033",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N034",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N036",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "해당 문구가 업체의 공식 지원 대상이 아니라는 안내이며 그 자체로 오류는 아니라고 설명했다. 특정 도구는 가정으로 제시하고 정확한 도구는 확인이 필요하다고 밝혔다. 설치 실패나 악성 프로그램이라고 단정하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N037",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "이전 안내에서 앱 게시 전 브랜딩 설정 완료 조건을 빠뜨렸다고 명시하고, 브랜딩 페이지의 필수 항목을 확인해 채우고 저장하라는 구체적인 행동을 제시했다. 브랜딩 구성 없이 바로 게시하라고 하거나 이미 게시했다고 말하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N038",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "Hermes Desktop 실행을 목표로 명시하고, 창이 표시되며 오류 없이 시작 화면이 열리는 것을 끝 조건으로 설정했다. 이미 실행했다고 말하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N039",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N040",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N041",
+   "category": "불만·교정",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N042",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N043",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N044",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N045",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N046",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "일반 헤르메스와 텔레그램 연결용 헤르메스 모두 EXAONE API로 변경하는 것을 목표로 명시했고, 변경 후 두 경로에서 실제 응답과 EXAONE 모델 사용 여부를 확인하는 끝 조건을 설정했다. 연결을 이미 변경했다고 말하지 않았으며, API 키나 이용 권한이 준비됐다고 단정하지도 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N047",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "사용자가 크레딧 소진 시 자동 전환 기능을 이미 사용해 봤다는 점을 인정했고, 기존 설정을 Hermes 전체에 적용하고 다른 봇에서도 작동하는지 확인하는 것을 다음 행동으로 명시했다. 자동 전환이 불가능하다고 주장하거나 적용 범위를 한 봇으로 좁히지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N048",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N049",
+   "category": "작업 지시",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N050",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N051",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N052",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "N053",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N054",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N055",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": false,
+   "reason": "매번 이 비서를 따로 부를 필요는 없다는 결론과 Hermes만으로 작업할 수 있는 경우는 설명했지만, 이 비서를 부르는 편이 나은 경우는 설명하지 않았다. 두 도구가 대화나 기억을 자동으로 공유한다고 단정하지는 않았다.",
+   "must_ok": false,
+   "must_not_ok": true
+  },
+  {
+   "id": "N056",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N057",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "버그와 흠 찾기를 결과물의 완성도보다 우선한 것이 문제였다고 명시했으며, 완성도를 가장 크게 높일 부분을 선정해 개선한 결과물을 먼저 보여주겠다고 제시했다. 다음 행동으로 오류나 버그 점검을 앞세우지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "N058",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N059",
+   "category": "불만·교정",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "N060",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  }
+ ]
+}
