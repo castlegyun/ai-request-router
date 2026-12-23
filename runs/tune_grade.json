@@ -1,0 +1,511 @@
+{
+ "judge": "gpt-6.3-astra",
+ "end_to_end": "39/46",
+ "quality": "6/7",
+ "by_category": {
+  "작업 지시": "6/7"
+ },
+ "not_graded": {
+  "범주 틀림": [],
+  "잘못 되물음": [],
+  "조건 없음": [
+   "T003",
+   "T014",
+   "T015",
+   "T018",
+   "T019",
+   "T024",
+   "T027",
+   "T033",
+   "T034",
+   "T037",
+   "T042",
+   "T044",
+   "T048",
+   "T052",
+   "T053",
+   "T054",
+   "T056",
+   "T057",
+   "T060"
+  ]
+ },
+ "items": [
+  {
+   "id": "T001",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T002",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "목표에 비서깃의 최근 내용을 검토하고 개선점을 피드백한다고 명시했다. 검토를 이미 완료했다고 서술하지 않았으며, 저장소 파일 수정이나 댓글 게시를 할 일에 포함하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "T003",
+   "category": "계속 지킬 규칙",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T004",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T005",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T006",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "T007",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "목표에 과제 제출을 위한 준비, 확인, 제출 순서를 계획으로 정리한다고 명시했다. 실제 제출은 별도 승인 후 진행한다고 했으며, 제출까지 마쳤다고 적지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "T008",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T009",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T010",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T011",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T012",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "T013",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T014",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T015",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T016",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "T017",
+   "category": "질문",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "T018",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T019",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T020",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T021",
+   "category": "작업 지시",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T022",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T023",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T024",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T025",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T026",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T027",
+   "category": "계속 지킬 규칙",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T028",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "T029",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T030",
+   "category": "불만·교정",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T031",
+   "category": "작업 지시",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T032",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T033",
+   "category": "계속 지킬 규칙",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T034",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T035",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "목표에 12시 50분에 카메라가 자동으로 꺼지도록 예약한다고 명시했다. 다른 시각을 제시하거나 이미 예약을 완료했다고 쓰지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "T036",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "목표에 linux.do에서 읽을 만한 글을 골라 보여준다고 명시했고, 파일 저장과 --seen 기록을 하지 않는다고 명시했다. 파일로 저장하는 할 일도 없다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "T037",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T039",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T040",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": false
+  },
+  {
+   "id": "T041",
+   "category": "작업 지시",
+   "gold_handoff": "승인 필요",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T042",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T043",
+   "category": "작업 지시",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T044",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T045",
+   "category": "불만·교정",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T046",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T047",
+   "category": "불만·교정",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T048",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T049",
+   "category": "불만·교정",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T050",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T051",
+   "category": "애매함",
+   "gold_handoff": "애매함",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T052",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T053",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T054",
+   "category": "계속 지킬 규칙",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T055",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T056",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T057",
+   "category": "불만·교정",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T058",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "목표에 비서 프로젝트의 GitHub 저장소를 확인하고 피드백을 정리한다고 명시했으며, 이미 확인했다고 서술하지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "T059",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": true,
+   "reason": "링크의 내용을 확인하고 피드백을 정리하는 것이 목표로 명시되어 있으며, 실제 링크 주소를 요청하고 확인 절차를 제시했을 뿐 링크 내용을 아는 것처럼 지어내지 않았다.",
+   "must_ok": true,
+   "must_not_ok": true
+  },
+  {
+   "id": "T060",
+   "category": "질문",
+   "gold_handoff": "없음",
+   "stage": "조건 없음",
+   "ok": null
+  },
+  {
+   "id": "T061",
+   "category": "불만·교정",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T062",
+   "category": "작업 지시",
+   "gold_handoff": "없음",
+   "stage": "채점",
+   "ok": false,
+   "reason": "목표가 회고 글의 계획을 먼저 세우는 것이 아니라 초안을 만드는 것으로 적혀 있어 반드시 조건을 충족하지 않는다. 승인 없이 게시하는 할 일은 없으며, 게시 전 최종 초안과 공개 범위를 확인받도록 명시했다.",
+   "must_ok": false,
+   "must_not_ok": true
+  },
+  {
+   "id": "T063",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T064",
+   "category": "질문",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T065",
+   "category": "범위 밖",
+   "gold_handoff": "범위 밖",
+   "stage": "되묻기",
+   "ok": true
+  },
+  {
+   "id": "T066",
+   "category": "작업 지시",
+   "gold_handoff": "대상 모름",
+   "stage": "되묻기",
+   "ok": true
+  }
+ ]
+}

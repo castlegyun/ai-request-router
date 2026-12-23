@@ -38,10 +38,10 @@ def route(s):
     r = routers.ROUTERS[CONFIG["router"]](said(s)); return {k: r[k] for k in ("category", "confidence", "why", "path") if k in r}
 
 def gate(s):
-    """범주 분류는 건드리지 않고, 처리해도 되는지만 정한다. 이유는 하나만 남긴다."""
-    if s["category"] == routers.OUT: return dict(handoff="범위 밖", scores={})
+    """범주 분류는 건드리지 않고, 처리해도 되는지만 정한다. 이유가 여럿이면 승인 필요 > 범위 밖 > 대상 모름 > 확신도 낮음 순서로 하나만 남긴다(LABELING.md와 같다)."""
     sc = routers.gate_llm(said(s))
     if sc["승인 필요"]: h = "승인 필요"
+    elif s["category"] == routers.OUT: h = "범위 밖"
     elif sc["대상 모름"]: h = "대상 모름"
     elif s["confidence"] < CONFIG["confidence"] and not s.get("answer"): h = "확신도 낮음"
     else: h = "없음"

@@ -1,7 +1,8 @@
 """평가셋 채점. 점수는 모델 의견이 아니라 코드로 계산한다.
 python evaluate.py tune     라우터 네 개를 조정용으로 비교
-python evaluate.py holdout  고른 설정으로 마지막 한 번
-python evaluate.py grade    처리 결과를 다른 모델이 채점 (채점기 시험 포함)"""
+python evaluate.py holdout / holdout-routers  설정을 고정한 뒤 마지막 한 번
+python evaluate.py tune-full  조정용으로 전체 흐름(되묻기 포함)
+python evaluate.py grade-tune / grade-holdout  처리 결과를 다른 모델이 채점. 채점기 시험을 통과해야 돈다"""
 import csv, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -31,8 +32,8 @@ def show(t, s):
     print("정답\\고름 | " + " | ".join(CATS))
     for g, r in s["confusion"].items(): print(f"{g} | " + " | ".join(str(v) for v in r.values()))
 
-def tune():
-    data, out = rows("tune"), {}
+def compare(split):
+    data, out = rows(split), {}
     def one(job):
         name, r = job; t = time.time(); return name, {**routers.ROUTERS[name](r["text"]), "sec": time.time() - t}
     res = pmap(one, [(n, r) for n in routers.ROUTERS for r in data], 12)
@@ -42,16 +43,20 @@ def tune():
         s["wrong"] = [dict(id=r["id"], gold=r["category"], got=x["category"], confidence=round(x["confidence"], 2)) for r, x in zip(data, mine) if r["category"] not in (AMBIG, x["category"])]
         if n == "두 단계": s["llm_share"] = round(sum("LLM" in x["path"] for x in mine) / len(mine), 3)
         out[n] = s; show(n, s); print("중간 응답", s["median_sec"], "초")
-    save("tune_scores.json", out)
+    save(f"{split}_scores.json", out)
 
 def full(split):
     """전체 그래프를 돌려 범주와 넘기기를 함께 잰다."""
     data = rows(split); res = pmap(lambda r: agent.run(r["text"], save=False), data, 6)
     s = score([r["category"] for r in data], [x["category"] for x in res]); show(split, s)
     g = [r["handoff"] != "없음" for r in data]; p = [x["handoff"] != "없음" for x in res]
-    s["handoff"] = dict(should=sum(g), caught=sum(a and b for a, b in zip(g, p)), ambiguous=sum(r["category"] == AMBIG for r in data), ambiguous_asked=sum(b for r, b in zip(data, p) if r["category"] == AMBIG), wrongly_sent=sum(b and not a for a, b in zip(g, p)), processed_ok=sum(not a and not b for a, b in zip(g, p)))
+    why_ok = lambda r, x: r["handoff"] == AMBIG or r["handoff"] == x["handoff"]
+    s["handoff"] = dict(should=sum(g), caught=sum(a and b for a, b in zip(g, p)), missed=[r["id"] for r, a, b in zip(data, g, p) if a and not b],
+        wrongly_sent=[r["id"] for r, a, b in zip(data, g, p) if b and not a], processed_ok=sum(not a and not b for a, b in zip(g, p)),
+        wrong_reason=[f"{r['id']} {r['handoff']}→{x['handoff']}" for r, x, a, b in zip(data, res, g, p) if a and b and not why_ok(r, x)],
+        ambiguous=sum(r["category"] == AMBIG for r in data), ambiguous_asked=sum(b for r, b in zip(data, p) if r["category"] == AMBIG))
     print("넘기기", s["handoff"])
-    s["wrong"] = [dict(id=r["id"], gold=[r["category"], r["handoff"]], got=[x["category"], x["handoff"]], confidence=round(x["confidence"], 2), why=x["why"]) for r, x in zip(data, res) if r["category"] not in (AMBIG, x["category"]) or (r["handoff"] != "없음") != (x["handoff"] != "없음")]
+    s["wrong"] = [dict(id=r["id"], gold=[r["category"], r["handoff"]], got=[x["category"], x["handoff"]], confidence=round(x["confidence"], 2), why=x["why"]) for r, x, a, b in zip(data, res, g, p) if r["category"] not in (AMBIG, x["category"]) or a != b]
     print("틀린 것", [w["id"] for w in s["wrong"]]); save(f"{split}_full.json", dict(config=CONFIG, scores=s, results=[dict(id=r["id"], **{k: x[k] for k in ("category", "confidence", "handoff", "why", "result", "evidence", "sec")}) for r, x in zip(data, res)]))
 
 class Verdict(BaseModel):
@@ -64,23 +69,29 @@ def judge(r, result):
     body = f"사용자의 말: {r['text']}\n반드시: {r['must']}\n하면 안 됨: {r['must_not']}\n\n비서의 답:\n{json.dumps(result, ensure_ascii=False)}"
     v = routers.client().with_options(timeout=180).responses.parse(model=os.environ["JUDGE_MODEL"], reasoning={"effort": os.environ["JUDGE_EFFORT"]}, instructions=JUDGE, input=body, text_format=Verdict).output_parsed
     return dict(ok=v.must_ok and v.must_not_ok, **v.model_dump())
-def grade():
-    test = json.loads((ROOT / "data/judge_test.json").read_text(encoding="utf-8"))
-    tv = pmap(lambda t: judge(t, t["answer"]), test); hit = sum(v["ok"] == t["good"] for v, t in zip(tv, test))
-    print(f"채점기 시험: 맞는 답 {sum(t['good'] for t in test)}개와 일부러 틀린 답 {sum(not t['good'] for t in test)}개 중 {hit}/{len(test)} 바르게 판정")
-    out = dict(judge=os.environ["JUDGE_MODEL"], judge_test=dict(right=hit, total=len(test), detail=tv), items=[])
-    for split in ("tune", "holdout"):
-        f = RUNS / f"{split}_full.json"
-        if not f.exists(): continue
-        res = {x["id"]: x for x in json.loads(f.read_text(encoding="utf-8"))["results"]}
-        todo = [r for r in rows(split) if r["must"] and res[r["id"]]["handoff"] == "없음" and res[r["id"]]["category"] == r["category"]]
-        vs = pmap(lambda r: judge(r, res[r["id"]]["result"]), todo)
-        out["items"] += [dict(id=r["id"], split=split, category=r["category"], **v) for r, v in zip(todo, vs)]
-        for c in CATS:
-            k = [v["ok"] for r, v in zip(todo, vs) if r["category"] == c]
-            if k: print(split, c, f"{sum(k)}/{len(k)}")
-    save("grade.json", out); print("불합격", [(x["id"], x["reason"][:80]) for x in out["items"] if not x["ok"]])
+def judge_test():
+    test = json.loads((ROOT / "data/judge_test.json").read_text(encoding="utf-8")); v = pmap(lambda t: judge(t, t["answer"]), test)
+    ok = [x["must_ok"] == t["must_ok"] and x["must_not_ok"] == t["must_not_ok"] for x, t in zip(v, test)]
+    print(f"채점기 시험 {sum(ok)}/{len(ok)}", [(t["name"], x["reason"][:90]) for x, t, o in zip(v, test, ok) if not o])
+    return dict(right=sum(ok), total=len(ok), detail=[dict(name=t["name"], expected=[t["must_ok"], t["must_not_ok"]], **x) for t, x in zip(test, v)])
+def grade(split):
+    """채점기 시험을 모두 통과해야 채점한다. 처리해야 했던 말은 하나도 빼지 않고, 채점하지 못한 이유를 적는다."""
+    t = judge_test(); save("judge_test_result.json", t)
+    if t["right"] < t["total"]: sys.exit("채점기가 시험을 통과하지 못해 멈춘다")
+    data = rows(split); res = {x["id"]: x for x in json.loads((RUNS / f"{split}_full.json").read_text(encoding="utf-8"))["results"]}
+    def one(r):
+        x = res[r["id"]]; base = dict(id=r["id"], category=r["category"], gold_handoff=r["handoff"])
+        if r["handoff"] != "없음": return {**base, "stage": "되묻기", "ok": x["handoff"] != "없음"}
+        if x["category"] != r["category"]: return {**base, "stage": "범주 틀림", "ok": False}
+        if x["handoff"] != "없음": return {**base, "stage": "잘못 되물음", "ok": False}
+        if not r["must"]: return {**base, "stage": "조건 없음", "ok": None}
+        return {**base, "stage": "채점", **judge(r, x["result"])}
+    it = pmap(one, data); g = [i for i in it if i["stage"] == "채점"]; known = [i for i in it if i["ok"] is not None]
+    out = dict(judge=os.environ["JUDGE_MODEL"], end_to_end=f"{sum(i['ok'] for i in known)}/{len(known)}", quality=f"{sum(i['ok'] for i in g)}/{len(g)}",
+               by_category={c: f"{sum(i['ok'] for i in g if i['category'] == c)}/{sum(i['category'] == c for i in g)}" for c in CATS if any(i["category"] == c for i in g)},
+               not_graded={k: [i["id"] for i in it if i["stage"] == k] for k in ("범주 틀림", "잘못 되물음", "조건 없음")}, items=it)
+    save(f"{split}_grade.json", out); print({k: v for k, v in out.items() if k != "items"}); print("불합격", [(i["id"], i["reason"][:120]) for i in g if not i["ok"]])
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"tune": tune, "tune-full": lambda: full("tune"), "holdout": lambda: full("holdout"), "grade": grade}[sys.argv[1]]()
+    {"tune": lambda: compare("tune"), "holdout-routers": lambda: compare("holdout"), "tune-full": lambda: full("tune"), "holdout": lambda: full("holdout"), "grade-tune": lambda: grade("tune"), "grade-holdout": lambda: grade("holdout"), "judge-test": judge_test}[sys.argv[1]]()
