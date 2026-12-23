@@ -15,9 +15,10 @@ streamlit run app.py          # 데모 화면
 python agent.py "플랜모드 사라짐?"   # 화면 없이 한 줄 실행
 ```
 
-## 채점
+## 시험과 채점
 
 ```bash
+python tests/test_flow.py          # 키 없이 가짜 모델로 흐름 시험
 python evaluate.py tune            # 라우터 비교(조정용)
 python evaluate.py final           # 2차 시험: 범주와 되묻기
 python evaluate.py grade-final     # 2차 시험: 처리 결과 채점

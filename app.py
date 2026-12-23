@@ -19,7 +19,8 @@ def handle(said, answer=""):
     try:
         with st.spinner("고르고 처리하는 중"): st.session_state.r = run(said, save=save, answer=answer)
     except Exception as e:
-        st.error(f"처리하지 못했습니다: {type(e).__name__}. 키와 인터넷 연결을 확인해 주세요."); st.stop()
+        why = "OpenAI 키의 사용 한도에 걸렸습니다. 한도를 확인해 주세요." if type(e).__name__ == "RateLimitError" else "키와 인터넷 연결을 확인해 주세요."
+        st.error(f"처리하지 못했습니다. {why} ({type(e).__name__})"); st.stop()
 
 if go and text.strip(): handle(text.strip())
 if a := st.session_state.pop("pending", None): handle(*a)
