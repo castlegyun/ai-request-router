@@ -1,0 +1,457 @@
+[
+{
+"id": "T001",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '계획'"
+},
+{
+"id": "T002",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '피드백'"
+},
+{
+"id": "T003",
+"sec": 0.0,
+"category": "계속 지킬 규칙",
+"confidence": 1.0,
+"why": "낱말 '항상'"
+},
+{
+"id": "T004",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T005",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '진행'"
+},
+{
+"id": "T006",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T007",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '계획'"
+},
+{
+"id": "T008",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T009",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T010",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T011",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T012",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T013",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '만들어'"
+},
+{
+"id": "T014",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '포기하'"
+},
+{
+"id": "T015",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '왜 활용안'"
+},
+{
+"id": "T016",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '진행'"
+},
+{
+"id": "T017",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '진행'"
+},
+{
+"id": "T018",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T019",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T020",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T021",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '보내'"
+},
+{
+"id": "T022",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T023",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T024",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '짜증'"
+},
+{
+"id": "T025",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '바꿔'"
+},
+{
+"id": "T026",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T027",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T028",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '계획'"
+},
+{
+"id": "T029",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '진행'"
+},
+{
+"id": "T030",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '지워'"
+},
+{
+"id": "T031",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '지워'"
+},
+{
+"id": "T032",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '뭐'"
+},
+{
+"id": "T033",
+"sec": 0.0,
+"category": "계속 지킬 규칙",
+"confidence": 1.0,
+"why": "낱말 '앞으로'"
+},
+{
+"id": "T034",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '나'"
+},
+{
+"id": "T035",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '해줘'"
+},
+{
+"id": "T036",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '보여줘'"
+},
+{
+"id": "T037",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T039",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '진행'"
+},
+{
+"id": "T040",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '어떻게'"
+},
+{
+"id": "T041",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '보내'"
+},
+{
+"id": "T042",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '병신'"
+},
+{
+"id": "T043",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '돌려'"
+},
+{
+"id": "T044",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '그따구'"
+},
+{
+"id": "T045",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '??????????????????????????????????????????????????????????????????????????????????????????????'"
+},
+{
+"id": "T046",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '피드백'"
+},
+{
+"id": "T047",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '끝이야'"
+},
+{
+"id": "T048",
+"sec": 0.0,
+"category": "불만·교정",
+"confidence": 1.0,
+"why": "낱말 '끝나냐'"
+},
+{
+"id": "T049",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T050",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T051",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T052",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T053",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T054",
+"sec": 0.0,
+"category": "계속 지킬 규칙",
+"confidence": 1.0,
+"why": "낱말 '기억해'"
+},
+{
+"id": "T055",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T056",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '냐'"
+},
+{
+"id": "T057",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '확인'"
+},
+{
+"id": "T058",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '확인'"
+},
+{
+"id": "T059",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '확인'"
+},
+{
+"id": "T060",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T061",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T062",
+"sec": 0.0,
+"category": "작업 지시",
+"confidence": 1.0,
+"why": "낱말 '계획'"
+},
+{
+"id": "T063",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T064",
+"sec": 0.0,
+"category": "질문",
+"confidence": 1.0,
+"why": "낱말 '?'"
+},
+{
+"id": "T065",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+},
+{
+"id": "T066",
+"sec": 0.0,
+"category": "범위 밖",
+"confidence": 0.0,
+"why": "맞는 낱말 없음"
+}
+]
